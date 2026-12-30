@@ -8,3 +8,5 @@ description: 用户希望用与灵查询紫微斗数本命、宫位、四化、�
 1. 用 `get_ziwei_base` 读取本命。view 可选 basic、four_transformations 或 flying_transformations。按问题传 palaces 和 include_related。
 2. 用 `get_ziwei_flow` 指定 layer 为 decadal、yearly、monthly、daily 或 hourly。确认目标年月日和时辰，按层级传入相应 target 字段。
 3. 分开标注本命与运限，依据 Markdown 说明宫位和四化。由当前助手给出解释，不猜测缺失的星曜或出生时间。
+
+收到限流提示时，向用户说明恢复时间，停止自动重试，不切换账号、助手或参数绕过限制。若仅新增生辰达到上限，可按用户要求继续查询已有命盘、有效临时盘或黄历。

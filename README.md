@@ -29,6 +29,16 @@ codex plugin add yuling@yuling
 
 接着可以问“再看这张盘明年的大运和流年”。多人比较时分别提供经本人同意的资料，用称谓区分。每张临时盘只在当前授权下有效，15 分钟后需重新排盘，不写入与灵档案。
 
+### 地名有歧义时
+
+如果你只记得“朝阳区”，助手可以先查候选城市。确认是北京或长春后，再按对应城市排盘。地点查询只需要中文地名，不需要提供姓名、详细住址或生日。区县名称库有覆盖范围和时间限制，请以你确认的城市为准。
+
+## 免费使用与额度
+
+所有用户免费。同一个与灵账号在各助手间共享额度，默认每分钟 30 次、每小时 150 次、每天 500 次工具调用，最多同时处理 2 次请求。一个问题可能需要调用多个工具。
+
+每天可临时排 20 份不同生辰。同一份资料重复排盘仍占用工具调用次数，不重复占用当日生辰名额。查询候选地点、追问有效临时盘或读取已有档案不占新增生辰名额。每日额度按北京时间零点重置。遇到限流请按提示稍后再试。
+
 ## 随包技能
 
 | Skill | 适用场景 |
@@ -80,7 +90,7 @@ codex plugin add yuling@yuling
 已有连接请勿重复添加。请勿索取密码、验证码、令牌或回调链接。
 授权后请确认工具列表中有 get_almanac 和 calculate_bazi，再告诉我可以开始了。暂时不用读取我的档案。
 
-我提供生辰时，请用 calculate_bazi 临时排盘，出生城市填 birth_place。多人分别排盘，追问沿用各自的引用，不读取默认档案。
+我提供生辰时，请用 calculate_bazi 临时排盘，出生城市填 birth_place。地名有歧义时先用 resolve_birth_place 查询候选并让我确认。多人分别排盘，追问沿用各自的引用，不读取默认档案。遇到限流请告诉我恢复时间，不要自动重试。
 ```
 
 ### WorkBuddy · 自定义连接器
@@ -96,7 +106,7 @@ codex plugin add yuling@yuling
 请保留现有配置。需要我手动设置或在与灵网页授权时，请告诉我怎么操作。请勿索取密码、验证码、令牌或回调链接。
 授权后，请确认工具列表中有 get_almanac 和 calculate_bazi，再告诉我可以开始了。暂时不用读取我的档案。如果无法连接，请说明原因。
 
-我提供生辰时，请用 calculate_bazi 临时排盘，出生城市填 birth_place。多人分别排盘，追问沿用各自的引用，不读取默认档案。
+我提供生辰时，请用 calculate_bazi 临时排盘，出生城市填 birth_place。地名有歧义时先用 resolve_birth_place 查询候选并让我确认。多人分别排盘，追问沿用各自的引用，不读取默认档案。遇到限流请告诉我恢复时间，不要自动重试。
 ```
 
 ```json
@@ -123,7 +133,7 @@ codex plugin add yuling@yuling
 请保留现有配置。需要我手动设置或在与灵网页授权时，请告诉我怎么操作。请勿索取密码、验证码、令牌或回调链接。
 授权后，请确认工具列表中有 get_almanac 和 calculate_bazi，再告诉我可以开始了。暂时不用读取我的档案。如果无法连接，请说明原因。
 
-我提供生辰时，请用 calculate_bazi 临时排盘，出生城市填 birth_place。多人分别排盘，追问沿用各自的引用，不读取默认档案。
+我提供生辰时，请用 calculate_bazi 临时排盘，出生城市填 birth_place。地名有歧义时先用 resolve_birth_place 查询候选并让我确认。多人分别排盘，追问沿用各自的引用，不读取默认档案。遇到限流请告诉我恢复时间，不要自动重试。
 ```
 
 ### Kimi · 自定义插件
@@ -139,7 +149,7 @@ codex plugin add yuling@yuling
 请保留现有配置。需要我手动设置或在与灵网页授权时，请告诉我怎么操作。请勿索取密码、验证码、令牌或回调链接。
 授权后，请确认工具列表中有 get_almanac 和 calculate_bazi，再告诉我可以开始了。暂时不用读取我的档案。如果无法连接，请说明原因。
 
-我提供生辰时，请用 calculate_bazi 临时排盘，出生城市填 birth_place。多人分别排盘，追问沿用各自的引用，不读取默认档案。
+我提供生辰时，请用 calculate_bazi 临时排盘，出生城市填 birth_place。地名有歧义时先用 resolve_birth_place 查询候选并让我确认。多人分别排盘，追问沿用各自的引用，不读取默认档案。遇到限流请告诉我恢复时间，不要自动重试。
 ```
 
 ### ChatGPT · 自定义 MCP
@@ -155,7 +165,7 @@ codex plugin add yuling@yuling
 请保留现有配置。需要我手动设置或在与灵网页授权时，请告诉我怎么操作。请勿索取密码、验证码、令牌或回调链接。
 授权后，请确认工具列表中有 get_almanac 和 calculate_bazi，再告诉我可以开始了。暂时不用读取我的档案。如果无法连接，请说明原因。
 
-我提供生辰时，请用 calculate_bazi 临时排盘，出生城市填 birth_place。多人分别排盘，追问沿用各自的引用，不读取默认档案。
+我提供生辰时，请用 calculate_bazi 临时排盘，出生城市填 birth_place。地名有歧义时先用 resolve_birth_place 查询候选并让我确认。多人分别排盘，追问沿用各自的引用，不读取默认档案。遇到限流请告诉我恢复时间，不要自动重试。
 ```
 
 ### Claude Code · 远程 MCP
@@ -172,7 +182,7 @@ claude mcp add --transport http --scope user yuling https://mcp.yuling999.com/mc
 请保留现有配置。需要我手动设置或在与灵网页授权时，请告诉我怎么操作。请勿索取密码、验证码、令牌或回调链接。
 授权后，请确认工具列表中有 get_almanac 和 calculate_bazi，再告诉我可以开始了。暂时不用读取我的档案。如果无法连接，请说明原因。
 
-我提供生辰时，请用 calculate_bazi 临时排盘，出生城市填 birth_place。多人分别排盘，追问沿用各自的引用，不读取默认档案。
+我提供生辰时，请用 calculate_bazi 临时排盘，出生城市填 birth_place。地名有歧义时先用 resolve_birth_place 查询候选并让我确认。多人分别排盘，追问沿用各自的引用，不读取默认档案。遇到限流请告诉我恢复时间，不要自动重试。
 ```
 
 ### Gemini · 待接通
@@ -188,7 +198,7 @@ claude mcp add --transport http --scope user yuling https://mcp.yuling999.com/mc
 请保留现有配置。需要我手动设置或在与灵网页授权时，请告诉我怎么操作。请勿索取密码、验证码、令牌或回调链接。
 授权后，请确认工具列表中有 get_almanac 和 calculate_bazi，再告诉我可以开始了。暂时不用读取我的档案。如果无法连接，请说明原因。
 
-我提供生辰时，请用 calculate_bazi 临时排盘，出生城市填 birth_place。多人分别排盘，追问沿用各自的引用，不读取默认档案。
+我提供生辰时，请用 calculate_bazi 临时排盘，出生城市填 birth_place。地名有歧义时先用 resolve_birth_place 查询候选并让我确认。多人分别排盘，追问沿用各自的引用，不读取默认档案。遇到限流请告诉我恢复时间，不要自动重试。
 ```
 
 ### Antigravity · 远程 MCP
@@ -204,7 +214,7 @@ claude mcp add --transport http --scope user yuling https://mcp.yuling999.com/mc
 请保留现有配置。需要我手动设置或在与灵网页授权时，请告诉我怎么操作。请勿索取密码、验证码、令牌或回调链接。
 授权后，请确认工具列表中有 get_almanac 和 calculate_bazi，再告诉我可以开始了。暂时不用读取我的档案。如果无法连接，请说明原因。
 
-我提供生辰时，请用 calculate_bazi 临时排盘，出生城市填 birth_place。多人分别排盘，追问沿用各自的引用，不读取默认档案。
+我提供生辰时，请用 calculate_bazi 临时排盘，出生城市填 birth_place。地名有歧义时先用 resolve_birth_place 查询候选并让我确认。多人分别排盘，追问沿用各自的引用，不读取默认档案。遇到限流请告诉我恢复时间，不要自动重试。
 ```
 
 ```json
@@ -230,7 +240,7 @@ claude mcp add --transport http --scope user yuling https://mcp.yuling999.com/mc
 请保留现有配置。需要我手动设置或在与灵网页授权时，请告诉我怎么操作。请勿索取密码、验证码、令牌或回调链接。
 授权后，请确认工具列表中有 get_almanac 和 calculate_bazi，再告诉我可以开始了。暂时不用读取我的档案。如果无法连接，请说明原因。
 
-我提供生辰时，请用 calculate_bazi 临时排盘，出生城市填 birth_place。多人分别排盘，追问沿用各自的引用，不读取默认档案。
+我提供生辰时，请用 calculate_bazi 临时排盘，出生城市填 birth_place。地名有歧义时先用 resolve_birth_place 查询候选并让我确认。多人分别排盘，追问沿用各自的引用，不读取默认档案。遇到限流请告诉我恢复时间，不要自动重试。
 ```
 
 ```json
@@ -256,7 +266,7 @@ claude mcp add --transport http --scope user yuling https://mcp.yuling999.com/mc
 请保留现有配置。需要我手动设置或在与灵网页授权时，请告诉我怎么操作。请勿索取密码、验证码、令牌或回调链接。
 授权后，请确认工具列表中有 get_almanac 和 calculate_bazi，再告诉我可以开始了。暂时不用读取我的档案。如果无法连接，请说明原因。
 
-我提供生辰时，请用 calculate_bazi 临时排盘，出生城市填 birth_place。多人分别排盘，追问沿用各自的引用，不读取默认档案。
+我提供生辰时，请用 calculate_bazi 临时排盘，出生城市填 birth_place。地名有歧义时先用 resolve_birth_place 查询候选并让我确认。多人分别排盘，追问沿用各自的引用，不读取默认档案。遇到限流请告诉我恢复时间，不要自动重试。
 ```
 
 ```json
@@ -282,7 +292,7 @@ claude mcp add --transport http --scope user yuling https://mcp.yuling999.com/mc
 请保留现有配置。需要我手动设置或在与灵网页授权时，请告诉我怎么操作。请勿索取密码、验证码、令牌或回调链接。
 授权后，请确认工具列表中有 get_almanac 和 calculate_bazi，再告诉我可以开始了。暂时不用读取我的档案。如果无法连接，请说明原因。
 
-我提供生辰时，请用 calculate_bazi 临时排盘，出生城市填 birth_place。多人分别排盘，追问沿用各自的引用，不读取默认档案。
+我提供生辰时，请用 calculate_bazi 临时排盘，出生城市填 birth_place。地名有歧义时先用 resolve_birth_place 查询候选并让我确认。多人分别排盘，追问沿用各自的引用，不读取默认档案。遇到限流请告诉我恢复时间，不要自动重试。
 ```
 
 ```json
@@ -308,7 +318,7 @@ claude mcp add --transport http --scope user yuling https://mcp.yuling999.com/mc
 请保留现有配置。需要我手动设置或在与灵网页授权时，请告诉我怎么操作。请勿索取密码、验证码、令牌或回调链接。
 授权后，请确认工具列表中有 get_almanac 和 calculate_bazi，再告诉我可以开始了。暂时不用读取我的档案。如果无法连接，请说明原因。
 
-我提供生辰时，请用 calculate_bazi 临时排盘，出生城市填 birth_place。多人分别排盘，追问沿用各自的引用，不读取默认档案。
+我提供生辰时，请用 calculate_bazi 临时排盘，出生城市填 birth_place。地名有歧义时先用 resolve_birth_place 查询候选并让我确认。多人分别排盘，追问沿用各自的引用，不读取默认档案。遇到限流请告诉我恢复时间，不要自动重试。
 ```
 
 ```json
@@ -337,7 +347,7 @@ claude mcp add --transport http --scope user yuling https://mcp.yuling999.com/mc
 请保留现有配置。需要我手动设置或在与灵网页授权时，请告诉我怎么操作。请勿索取密码、验证码、令牌或回调链接。
 授权后，请确认工具列表中有 get_almanac 和 calculate_bazi，再告诉我可以开始了。暂时不用读取我的档案。如果无法连接，请说明原因。
 
-我提供生辰时，请用 calculate_bazi 临时排盘，出生城市填 birth_place。多人分别排盘，追问沿用各自的引用，不读取默认档案。
+我提供生辰时，请用 calculate_bazi 临时排盘，出生城市填 birth_place。地名有歧义时先用 resolve_birth_place 查询候选并让我确认。多人分别排盘，追问沿用各自的引用，不读取默认档案。遇到限流请告诉我恢复时间，不要自动重试。
 ```
 
 ### Hermes · 远程 MCP
@@ -354,7 +364,7 @@ hermes mcp add yuling --url https://mcp.yuling999.com/mcp --auth oauth
 请保留现有配置。需要我手动设置或在与灵网页授权时，请告诉我怎么操作。请勿索取密码、验证码、令牌或回调链接。
 授权后，请确认工具列表中有 get_almanac 和 calculate_bazi，再告诉我可以开始了。暂时不用读取我的档案。如果无法连接，请说明原因。
 
-我提供生辰时，请用 calculate_bazi 临时排盘，出生城市填 birth_place。多人分别排盘，追问沿用各自的引用，不读取默认档案。
+我提供生辰时，请用 calculate_bazi 临时排盘，出生城市填 birth_place。地名有歧义时先用 resolve_birth_place 查询候选并让我确认。多人分别排盘，追问沿用各自的引用，不读取默认档案。遇到限流请告诉我恢复时间，不要自动重试。
 ```
 
 ### TRAE Work · 尝试接入
@@ -370,7 +380,7 @@ hermes mcp add yuling --url https://mcp.yuling999.com/mcp --auth oauth
 请保留现有配置。需要我手动设置或在与灵网页授权时，请告诉我怎么操作。请勿索取密码、验证码、令牌或回调链接。
 授权后，请确认工具列表中有 get_almanac 和 calculate_bazi，再告诉我可以开始了。暂时不用读取我的档案。如果无法连接，请说明原因。
 
-我提供生辰时，请用 calculate_bazi 临时排盘，出生城市填 birth_place。多人分别排盘，追问沿用各自的引用，不读取默认档案。
+我提供生辰时，请用 calculate_bazi 临时排盘，出生城市填 birth_place。地名有歧义时先用 resolve_birth_place 查询候选并让我确认。多人分别排盘，追问沿用各自的引用，不读取默认档案。遇到限流请告诉我恢复时间，不要自动重试。
 ```
 
 ### Qoder · 待平台发布
@@ -386,7 +396,7 @@ hermes mcp add yuling --url https://mcp.yuling999.com/mcp --auth oauth
 请保留现有配置。需要我手动设置或在与灵网页授权时，请告诉我怎么操作。请勿索取密码、验证码、令牌或回调链接。
 授权后，请确认工具列表中有 get_almanac 和 calculate_bazi，再告诉我可以开始了。暂时不用读取我的档案。如果无法连接，请说明原因。
 
-我提供生辰时，请用 calculate_bazi 临时排盘，出生城市填 birth_place。多人分别排盘，追问沿用各自的引用，不读取默认档案。
+我提供生辰时，请用 calculate_bazi 临时排盘，出生城市填 birth_place。地名有歧义时先用 resolve_birth_place 查询候选并让我确认。多人分别排盘，追问沿用各自的引用，不读取默认档案。遇到限流请告诉我恢复时间，不要自动重试。
 ```
 
 ### 其他助手 · 尝试接入
@@ -402,7 +412,7 @@ hermes mcp add yuling --url https://mcp.yuling999.com/mcp --auth oauth
 请保留现有配置。需要我手动设置或在与灵网页授权时，请告诉我怎么操作。请勿索取密码、验证码、令牌或回调链接。
 授权后，请确认工具列表中有 get_almanac 和 calculate_bazi，再告诉我可以开始了。暂时不用读取我的档案。如果无法连接，请说明原因。
 
-我提供生辰时，请用 calculate_bazi 临时排盘，出生城市填 birth_place。多人分别排盘，追问沿用各自的引用，不读取默认档案。
+我提供生辰时，请用 calculate_bazi 临时排盘，出生城市填 birth_place。地名有歧义时先用 resolve_birth_place 查询候选并让我确认。多人分别排盘，追问沿用各自的引用，不读取默认档案。遇到限流请告诉我恢复时间，不要自动重试。
 ```
 
 ## 连接后试一试
