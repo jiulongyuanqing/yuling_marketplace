@@ -15,9 +15,11 @@ codex plugin marketplace add https://github.com/jiulongyuanqing/yuling_marketpla
 codex plugin add yuling@yuling
 ```
 
-1. 在 Codex 的 MCP 连接管理中找到 `yuling`，打开与灵网页，核对回调地址后登录。
+1. 安装后试着说“请用与灵查上海今天的黄历”。需要登录时，助手会尝试打开与灵授权页。若未自动打开，请在 Codex 的插件或 MCP 设置中找到与灵（`yuling`），点击连接或登录，核对域名和回调地址。
 2. 只勾选需要的档案。也可以留空，直接查黄历、起奇门局或临时排盘。
-3. 新建会话。授权命盘后，可以问“请结合我的八字和紫微命盘，帮我分析今年的运势。”没选档案也可以问“帮我查查今天上海的黄历，有哪些宜忌？”
+3. 看到 `Authentication complete` 后可以关闭该页，回到助手继续。若工具未加载，刷新连接或新建会话。授权命盘后，可以问“请结合我的八字和紫微命盘，帮我分析今年的运势。”没选档案也可以问“帮我查查今天上海的黄历，有哪些宜忌？”
+
+如果遇到 `403 invalid Host header`，请保留连接并反馈错误文字，不用重复登录。官网的「管理授权」用于查看和撤销已连接应用。
 
 插件直接连接远程服务，无需在电脑上运行与灵后端。每个人使用自己的账号授权。请勿在聊天中粘贴密码、令牌或授权回调链接。
 
@@ -85,12 +87,12 @@ codex plugin marketplace add https://github.com/jiulongyuanqing/yuling_marketpla
 2. 安装与灵插件，执行
 codex plugin add yuling@yuling
 
-3. 提醒我新建任务，在插件的 MCP 连接中打开与灵网页，完成账号授权。
+3. 检查与灵连接，已授权就直接复用。需要登录时，请通过插件的 MCP 连接自动打开与灵授权页。无法自动打开时，告诉我在哪里点击连接。插件未加载时提醒我新建任务。
 
 已有连接请勿重复添加。请勿索取密码、验证码、令牌或回调链接。
 授权后请确认工具列表中有 get_almanac 和 calculate_bazi，再告诉我可以开始了。暂时不用读取我的档案。
 
-我提供生辰时，请用 calculate_bazi 临时排盘，出生城市填 birth_place。地名有歧义时先用 resolve_birth_place 查询候选并让我确认。多人分别排盘，追问沿用各自的引用，不读取默认档案。遇到限流请告诉我恢复时间，不要自动重试。
+我提供生辰时，请用 calculate_bazi 临时排盘，出生城市填 birth_place。地名有歧义时先用 resolve_birth_place 查询候选并让我确认。多人分别排盘，追问沿用各自的引用，不读取默认档案。遇到限流请告诉我恢复时间，不要自动重试。 看到 Authentication complete 后提醒我返回助手。遇到 403 请保留连接，不要重复登录。
 ```
 
 ### WorkBuddy · 自定义连接器
@@ -103,10 +105,10 @@ codex plugin add yuling@yuling
 服务名称为 yuling，连接地址为 https://mcp.yuling999.com/mcp
 打开「专家·技能·连接器」中的「连接器」，选择「自定义连接器」，添加远程 MCP 服务，传输选 streamableHttp。保存后点击连接。
 
-请保留现有配置。需要我手动设置或在与灵网页授权时，请告诉我怎么操作。请勿索取密码、验证码、令牌或回调链接。
+请复用已有连接。需要登录时，请从助手自动打开与灵授权页。如果无法代为操作，请告诉我在哪里点击连接。请勿索取密码、验证码、令牌或回调链接。
 授权后，请确认工具列表中有 get_almanac 和 calculate_bazi，再告诉我可以开始了。暂时不用读取我的档案。如果无法连接，请说明原因。
 
-我提供生辰时，请用 calculate_bazi 临时排盘，出生城市填 birth_place。地名有歧义时先用 resolve_birth_place 查询候选并让我确认。多人分别排盘，追问沿用各自的引用，不读取默认档案。遇到限流请告诉我恢复时间，不要自动重试。
+我提供生辰时，请用 calculate_bazi 临时排盘，出生城市填 birth_place。地名有歧义时先用 resolve_birth_place 查询候选并让我确认。多人分别排盘，追问沿用各自的引用，不读取默认档案。遇到限流请告诉我恢复时间，不要自动重试。 看到 Authentication complete 后提醒我返回助手。遇到 403 请保留连接，不要重复登录。
 ```
 
 ```json
@@ -130,10 +132,10 @@ codex plugin add yuling@yuling
 服务名称为 yuling，连接地址为 https://mcp.yuling999.com/mcp
 进入「插件·技能」→「添加」→「新建自定义连接器」，填写远程 MCP 地址。若支持 OAuth，选择浏览器授权并连接。
 
-请保留现有配置。需要我手动设置或在与灵网页授权时，请告诉我怎么操作。请勿索取密码、验证码、令牌或回调链接。
+请复用已有连接。需要登录时，请从助手自动打开与灵授权页。如果无法代为操作，请告诉我在哪里点击连接。请勿索取密码、验证码、令牌或回调链接。
 授权后，请确认工具列表中有 get_almanac 和 calculate_bazi，再告诉我可以开始了。暂时不用读取我的档案。如果无法连接，请说明原因。
 
-我提供生辰时，请用 calculate_bazi 临时排盘，出生城市填 birth_place。地名有歧义时先用 resolve_birth_place 查询候选并让我确认。多人分别排盘，追问沿用各自的引用，不读取默认档案。遇到限流请告诉我恢复时间，不要自动重试。
+我提供生辰时，请用 calculate_bazi 临时排盘，出生城市填 birth_place。地名有歧义时先用 resolve_birth_place 查询候选并让我确认。多人分别排盘，追问沿用各自的引用，不读取默认档案。遇到限流请告诉我恢复时间，不要自动重试。 看到 Authentication complete 后提醒我返回助手。遇到 403 请保留连接，不要重复登录。
 ```
 
 ### Kimi · 自定义插件
@@ -146,10 +148,10 @@ codex plugin add yuling@yuling
 服务名称为 yuling，连接地址为 https://mcp.yuling999.com/mcp
 在 Kimi Web 或 Kimi Work 的插件页创建自定义插件，选择从现有 MCP 服务连接，填写地址，选择 OAuth 并启用。
 
-请保留现有配置。需要我手动设置或在与灵网页授权时，请告诉我怎么操作。请勿索取密码、验证码、令牌或回调链接。
+请复用已有连接。需要登录时，请从助手自动打开与灵授权页。如果无法代为操作，请告诉我在哪里点击连接。请勿索取密码、验证码、令牌或回调链接。
 授权后，请确认工具列表中有 get_almanac 和 calculate_bazi，再告诉我可以开始了。暂时不用读取我的档案。如果无法连接，请说明原因。
 
-我提供生辰时，请用 calculate_bazi 临时排盘，出生城市填 birth_place。地名有歧义时先用 resolve_birth_place 查询候选并让我确认。多人分别排盘，追问沿用各自的引用，不读取默认档案。遇到限流请告诉我恢复时间，不要自动重试。
+我提供生辰时，请用 calculate_bazi 临时排盘，出生城市填 birth_place。地名有歧义时先用 resolve_birth_place 查询候选并让我确认。多人分别排盘，追问沿用各自的引用，不读取默认档案。遇到限流请告诉我恢复时间，不要自动重试。 看到 Authentication complete 后提醒我返回助手。遇到 403 请保留连接，不要重复登录。
 ```
 
 ### ChatGPT · 自定义 MCP
@@ -162,10 +164,10 @@ codex plugin add yuling@yuling
 服务名称为 yuling，连接地址为 https://mcp.yuling999.com/mcp
 在网页端 Plugins → ＋ → Add custom MCP server 输入地址，认证选 OAuth，若可选则使用动态注册。核对风险提示后创建插件并扫描工具。
 
-请保留现有配置。需要我手动设置或在与灵网页授权时，请告诉我怎么操作。请勿索取密码、验证码、令牌或回调链接。
+请复用已有连接。需要登录时，请从助手自动打开与灵授权页。如果无法代为操作，请告诉我在哪里点击连接。请勿索取密码、验证码、令牌或回调链接。
 授权后，请确认工具列表中有 get_almanac 和 calculate_bazi，再告诉我可以开始了。暂时不用读取我的档案。如果无法连接，请说明原因。
 
-我提供生辰时，请用 calculate_bazi 临时排盘，出生城市填 birth_place。地名有歧义时先用 resolve_birth_place 查询候选并让我确认。多人分别排盘，追问沿用各自的引用，不读取默认档案。遇到限流请告诉我恢复时间，不要自动重试。
+我提供生辰时，请用 calculate_bazi 临时排盘，出生城市填 birth_place。地名有歧义时先用 resolve_birth_place 查询候选并让我确认。多人分别排盘，追问沿用各自的引用，不读取默认档案。遇到限流请告诉我恢复时间，不要自动重试。 看到 Authentication complete 后提醒我返回助手。遇到 403 请保留连接，不要重复登录。
 ```
 
 ### Claude Code · 远程 MCP
@@ -179,10 +181,10 @@ codex plugin add yuling@yuling
 claude mcp add --transport http --scope user yuling https://mcp.yuling999.com/mcp
 回到 Claude Code 输入 /mcp，选择 yuling 并授权。
 
-请保留现有配置。需要我手动设置或在与灵网页授权时，请告诉我怎么操作。请勿索取密码、验证码、令牌或回调链接。
+请复用已有连接。需要登录时，请从助手自动打开与灵授权页。如果无法代为操作，请告诉我在哪里点击连接。请勿索取密码、验证码、令牌或回调链接。
 授权后，请确认工具列表中有 get_almanac 和 calculate_bazi，再告诉我可以开始了。暂时不用读取我的档案。如果无法连接，请说明原因。
 
-我提供生辰时，请用 calculate_bazi 临时排盘，出生城市填 birth_place。地名有歧义时先用 resolve_birth_place 查询候选并让我确认。多人分别排盘，追问沿用各自的引用，不读取默认档案。遇到限流请告诉我恢复时间，不要自动重试。
+我提供生辰时，请用 calculate_bazi 临时排盘，出生城市填 birth_place。地名有歧义时先用 resolve_birth_place 查询候选并让我确认。多人分别排盘，追问沿用各自的引用，不读取默认档案。遇到限流请告诉我恢复时间，不要自动重试。 看到 Authentication complete 后提醒我返回助手。遇到 403 请保留连接，不要重复登录。
 ```
 
 ### Gemini · 待接通
@@ -195,10 +197,10 @@ claude mcp add --transport http --scope user yuling https://mcp.yuling999.com/mc
 服务名称为 yuling，连接地址为 https://mcp.yuling999.com/mcp
 请先确认账号有 Custom apps 入口。连接开放后，在 Gemini 英文网页端进入 Settings → Connected Apps → Custom apps，填写服务地址，点击 Next 并按提示授权。若提示回调未登记，请停止并等待接入开放。
 
-请保留现有配置。需要我手动设置或在与灵网页授权时，请告诉我怎么操作。请勿索取密码、验证码、令牌或回调链接。
+请复用已有连接。需要登录时，请从助手自动打开与灵授权页。如果无法代为操作，请告诉我在哪里点击连接。请勿索取密码、验证码、令牌或回调链接。
 授权后，请确认工具列表中有 get_almanac 和 calculate_bazi，再告诉我可以开始了。暂时不用读取我的档案。如果无法连接，请说明原因。
 
-我提供生辰时，请用 calculate_bazi 临时排盘，出生城市填 birth_place。地名有歧义时先用 resolve_birth_place 查询候选并让我确认。多人分别排盘，追问沿用各自的引用，不读取默认档案。遇到限流请告诉我恢复时间，不要自动重试。
+我提供生辰时，请用 calculate_bazi 临时排盘，出生城市填 birth_place。地名有歧义时先用 resolve_birth_place 查询候选并让我确认。多人分别排盘，追问沿用各自的引用，不读取默认档案。遇到限流请告诉我恢复时间，不要自动重试。 看到 Authentication complete 后提醒我返回助手。遇到 403 请保留连接，不要重复登录。
 ```
 
 ### Antigravity · 远程 MCP
@@ -211,10 +213,10 @@ claude mcp add --transport http --scope user yuling https://mcp.yuling999.com/mc
 服务名称为 yuling，连接地址为 https://mcp.yuling999.com/mcp
 在 Antigravity 的 Plugins → Installed → MCP Servers 中选择 Add MCP Server → + Custom。输入服务地址，点击 Continue。名称填 yuling，OAuth client 保持 Automatic，点击 Add。选择 Authenticate，在与灵网页确认授权。
 
-请保留现有配置。需要我手动设置或在与灵网页授权时，请告诉我怎么操作。请勿索取密码、验证码、令牌或回调链接。
+请复用已有连接。需要登录时，请从助手自动打开与灵授权页。如果无法代为操作，请告诉我在哪里点击连接。请勿索取密码、验证码、令牌或回调链接。
 授权后，请确认工具列表中有 get_almanac 和 calculate_bazi，再告诉我可以开始了。暂时不用读取我的档案。如果无法连接，请说明原因。
 
-我提供生辰时，请用 calculate_bazi 临时排盘，出生城市填 birth_place。地名有歧义时先用 resolve_birth_place 查询候选并让我确认。多人分别排盘，追问沿用各自的引用，不读取默认档案。遇到限流请告诉我恢复时间，不要自动重试。
+我提供生辰时，请用 calculate_bazi 临时排盘，出生城市填 birth_place。地名有歧义时先用 resolve_birth_place 查询候选并让我确认。多人分别排盘，追问沿用各自的引用，不读取默认档案。遇到限流请告诉我恢复时间，不要自动重试。 看到 Authentication complete 后提醒我返回助手。遇到 403 请保留连接，不要重复登录。
 ```
 
 ```json
@@ -237,10 +239,10 @@ claude mcp add --transport http --scope user yuling https://mcp.yuling999.com/mc
 服务名称为 yuling，连接地址为 https://mcp.yuling999.com/mcp
 在 Kimi Code 中输入 /mcp-config，添加远程 HTTP 服务。再输入 /mcp-config login yuling，完成后输入 /mcp 查看连接。
 
-请保留现有配置。需要我手动设置或在与灵网页授权时，请告诉我怎么操作。请勿索取密码、验证码、令牌或回调链接。
+请复用已有连接。需要登录时，请从助手自动打开与灵授权页。如果无法代为操作，请告诉我在哪里点击连接。请勿索取密码、验证码、令牌或回调链接。
 授权后，请确认工具列表中有 get_almanac 和 calculate_bazi，再告诉我可以开始了。暂时不用读取我的档案。如果无法连接，请说明原因。
 
-我提供生辰时，请用 calculate_bazi 临时排盘，出生城市填 birth_place。地名有歧义时先用 resolve_birth_place 查询候选并让我确认。多人分别排盘，追问沿用各自的引用，不读取默认档案。遇到限流请告诉我恢复时间，不要自动重试。
+我提供生辰时，请用 calculate_bazi 临时排盘，出生城市填 birth_place。地名有歧义时先用 resolve_birth_place 查询候选并让我确认。多人分别排盘，追问沿用各自的引用，不读取默认档案。遇到限流请告诉我恢复时间，不要自动重试。 看到 Authentication complete 后提醒我返回助手。遇到 403 请保留连接，不要重复登录。
 ```
 
 ```json
@@ -263,10 +265,10 @@ claude mcp add --transport http --scope user yuling https://mcp.yuling999.com/mc
 服务名称为 yuling，连接地址为 https://mcp.yuling999.com/mcp
 在 CodeBuddy IDE 的 MCP 设置中添加 HTTP 服务，或将配置合并到 ~/.codebuddy/mcp.json 的 mcpServers。出现「需要认证」后点击「连接」。
 
-请保留现有配置。需要我手动设置或在与灵网页授权时，请告诉我怎么操作。请勿索取密码、验证码、令牌或回调链接。
+请复用已有连接。需要登录时，请从助手自动打开与灵授权页。如果无法代为操作，请告诉我在哪里点击连接。请勿索取密码、验证码、令牌或回调链接。
 授权后，请确认工具列表中有 get_almanac 和 calculate_bazi，再告诉我可以开始了。暂时不用读取我的档案。如果无法连接，请说明原因。
 
-我提供生辰时，请用 calculate_bazi 临时排盘，出生城市填 birth_place。地名有歧义时先用 resolve_birth_place 查询候选并让我确认。多人分别排盘，追问沿用各自的引用，不读取默认档案。遇到限流请告诉我恢复时间，不要自动重试。
+我提供生辰时，请用 calculate_bazi 临时排盘，出生城市填 birth_place。地名有歧义时先用 resolve_birth_place 查询候选并让我确认。多人分别排盘，追问沿用各自的引用，不读取默认档案。遇到限流请告诉我恢复时间，不要自动重试。 看到 Authentication complete 后提醒我返回助手。遇到 403 请保留连接，不要重复登录。
 ```
 
 ```json
@@ -289,10 +291,10 @@ claude mcp add --transport http --scope user yuling https://mcp.yuling999.com/mc
 服务名称为 yuling，连接地址为 https://mcp.yuling999.com/mcp
 在 Cursor 的 Tools & MCP 设置中添加远程服务，或将配置合并到 ~/.cursor/mcp.json。启用 yuling，点击 Connect。
 
-请保留现有配置。需要我手动设置或在与灵网页授权时，请告诉我怎么操作。请勿索取密码、验证码、令牌或回调链接。
+请复用已有连接。需要登录时，请从助手自动打开与灵授权页。如果无法代为操作，请告诉我在哪里点击连接。请勿索取密码、验证码、令牌或回调链接。
 授权后，请确认工具列表中有 get_almanac 和 calculate_bazi，再告诉我可以开始了。暂时不用读取我的档案。如果无法连接，请说明原因。
 
-我提供生辰时，请用 calculate_bazi 临时排盘，出生城市填 birth_place。地名有歧义时先用 resolve_birth_place 查询候选并让我确认。多人分别排盘，追问沿用各自的引用，不读取默认档案。遇到限流请告诉我恢复时间，不要自动重试。
+我提供生辰时，请用 calculate_bazi 临时排盘，出生城市填 birth_place。地名有歧义时先用 resolve_birth_place 查询候选并让我确认。多人分别排盘，追问沿用各自的引用，不读取默认档案。遇到限流请告诉我恢复时间，不要自动重试。 看到 Authentication complete 后提醒我返回助手。遇到 403 请保留连接，不要重复登录。
 ```
 
 ```json
@@ -315,10 +317,10 @@ claude mcp add --transport http --scope user yuling https://mcp.yuling999.com/mc
 服务名称为 yuling，连接地址为 https://mcp.yuling999.com/mcp
 在 Qwen Code 的 settings.json 中将 yuling 合并到 mcpServers，使用 httpUrl 设置地址，并启用 oauth.enabled。重新加载会话，按 /mcp 提示授权。
 
-请保留现有配置。需要我手动设置或在与灵网页授权时，请告诉我怎么操作。请勿索取密码、验证码、令牌或回调链接。
+请复用已有连接。需要登录时，请从助手自动打开与灵授权页。如果无法代为操作，请告诉我在哪里点击连接。请勿索取密码、验证码、令牌或回调链接。
 授权后，请确认工具列表中有 get_almanac 和 calculate_bazi，再告诉我可以开始了。暂时不用读取我的档案。如果无法连接，请说明原因。
 
-我提供生辰时，请用 calculate_bazi 临时排盘，出生城市填 birth_place。地名有歧义时先用 resolve_birth_place 查询候选并让我确认。多人分别排盘，追问沿用各自的引用，不读取默认档案。遇到限流请告诉我恢复时间，不要自动重试。
+我提供生辰时，请用 calculate_bazi 临时排盘，出生城市填 birth_place。地名有歧义时先用 resolve_birth_place 查询候选并让我确认。多人分别排盘，追问沿用各自的引用，不读取默认档案。遇到限流请告诉我恢复时间，不要自动重试。 看到 Authentication complete 后提醒我返回助手。遇到 403 请保留连接，不要重复登录。
 ```
 
 ```json
@@ -344,10 +346,10 @@ claude mcp add --transport http --scope user yuling https://mcp.yuling999.com/mc
 服务名称为 yuling，连接地址为 https://mcp.yuling999.com/mcp
 在 Control UI 的 Settings → MCP 添加 Streamable HTTP 服务，认证设置为 oauth，选择 Sign in。完成后运行 openclaw mcp doctor yuling --probe。
 
-请保留现有配置。需要我手动设置或在与灵网页授权时，请告诉我怎么操作。请勿索取密码、验证码、令牌或回调链接。
+请复用已有连接。需要登录时，请从助手自动打开与灵授权页。如果无法代为操作，请告诉我在哪里点击连接。请勿索取密码、验证码、令牌或回调链接。
 授权后，请确认工具列表中有 get_almanac 和 calculate_bazi，再告诉我可以开始了。暂时不用读取我的档案。如果无法连接，请说明原因。
 
-我提供生辰时，请用 calculate_bazi 临时排盘，出生城市填 birth_place。地名有歧义时先用 resolve_birth_place 查询候选并让我确认。多人分别排盘，追问沿用各自的引用，不读取默认档案。遇到限流请告诉我恢复时间，不要自动重试。
+我提供生辰时，请用 calculate_bazi 临时排盘，出生城市填 birth_place。地名有歧义时先用 resolve_birth_place 查询候选并让我确认。多人分别排盘，追问沿用各自的引用，不读取默认档案。遇到限流请告诉我恢复时间，不要自动重试。 看到 Authentication complete 后提醒我返回助手。遇到 403 请保留连接，不要重复登录。
 ```
 
 ### Hermes · 远程 MCP
@@ -361,10 +363,10 @@ claude mcp add --transport http --scope user yuling https://mcp.yuling999.com/mc
 hermes mcp add yuling --url https://mcp.yuling999.com/mcp --auth oauth
 再运行 hermes mcp test yuling 检查工具。
 
-请保留现有配置。需要我手动设置或在与灵网页授权时，请告诉我怎么操作。请勿索取密码、验证码、令牌或回调链接。
+请复用已有连接。需要登录时，请从助手自动打开与灵授权页。如果无法代为操作，请告诉我在哪里点击连接。请勿索取密码、验证码、令牌或回调链接。
 授权后，请确认工具列表中有 get_almanac 和 calculate_bazi，再告诉我可以开始了。暂时不用读取我的档案。如果无法连接，请说明原因。
 
-我提供生辰时，请用 calculate_bazi 临时排盘，出生城市填 birth_place。地名有歧义时先用 resolve_birth_place 查询候选并让我确认。多人分别排盘，追问沿用各自的引用，不读取默认档案。遇到限流请告诉我恢复时间，不要自动重试。
+我提供生辰时，请用 calculate_bazi 临时排盘，出生城市填 birth_place。地名有歧义时先用 resolve_birth_place 查询候选并让我确认。多人分别排盘，追问沿用各自的引用，不读取默认档案。遇到限流请告诉我恢复时间，不要自动重试。 看到 Authentication complete 后提醒我返回助手。遇到 403 请保留连接，不要重复登录。
 ```
 
 ### TRAE Work · 尝试接入
@@ -377,10 +379,10 @@ hermes mcp add yuling --url https://mcp.yuling999.com/mcp --auth oauth
 服务名称为 yuling，连接地址为 https://mcp.yuling999.com/mcp
 在 MCP 管理页检查是否能添加远程 HTTP 服务。仅当支持 OAuth 和 PKCE 时，填写地址、保存并授权。
 
-请保留现有配置。需要我手动设置或在与灵网页授权时，请告诉我怎么操作。请勿索取密码、验证码、令牌或回调链接。
+请复用已有连接。需要登录时，请从助手自动打开与灵授权页。如果无法代为操作，请告诉我在哪里点击连接。请勿索取密码、验证码、令牌或回调链接。
 授权后，请确认工具列表中有 get_almanac 和 calculate_bazi，再告诉我可以开始了。暂时不用读取我的档案。如果无法连接，请说明原因。
 
-我提供生辰时，请用 calculate_bazi 临时排盘，出生城市填 birth_place。地名有歧义时先用 resolve_birth_place 查询候选并让我确认。多人分别排盘，追问沿用各自的引用，不读取默认档案。遇到限流请告诉我恢复时间，不要自动重试。
+我提供生辰时，请用 calculate_bazi 临时排盘，出生城市填 birth_place。地名有歧义时先用 resolve_birth_place 查询候选并让我确认。多人分别排盘，追问沿用各自的引用，不读取默认档案。遇到限流请告诉我恢复时间，不要自动重试。 看到 Authentication complete 后提醒我返回助手。遇到 403 请保留连接，不要重复登录。
 ```
 
 ### Qoder · 待平台发布
@@ -393,10 +395,10 @@ hermes mcp add yuling --url https://mcp.yuling999.com/mcp --auth oauth
 服务名称为 yuling，连接地址为 https://mcp.yuling999.com/mcp
 检查连接器列表中是否已有与灵。若已发布，选择连接并通过 OAuth 授权。若未发布且无自定义 OAuth 入口，请告知我暂不可用。
 
-请保留现有配置。需要我手动设置或在与灵网页授权时，请告诉我怎么操作。请勿索取密码、验证码、令牌或回调链接。
+请复用已有连接。需要登录时，请从助手自动打开与灵授权页。如果无法代为操作，请告诉我在哪里点击连接。请勿索取密码、验证码、令牌或回调链接。
 授权后，请确认工具列表中有 get_almanac 和 calculate_bazi，再告诉我可以开始了。暂时不用读取我的档案。如果无法连接，请说明原因。
 
-我提供生辰时，请用 calculate_bazi 临时排盘，出生城市填 birth_place。地名有歧义时先用 resolve_birth_place 查询候选并让我确认。多人分别排盘，追问沿用各自的引用，不读取默认档案。遇到限流请告诉我恢复时间，不要自动重试。
+我提供生辰时，请用 calculate_bazi 临时排盘，出生城市填 birth_place。地名有歧义时先用 resolve_birth_place 查询候选并让我确认。多人分别排盘，追问沿用各自的引用，不读取默认档案。遇到限流请告诉我恢复时间，不要自动重试。 看到 Authentication complete 后提醒我返回助手。遇到 403 请保留连接，不要重复登录。
 ```
 
 ### 其他助手 · 尝试接入
@@ -409,10 +411,10 @@ hermes mcp add yuling --url https://mcp.yuling999.com/mcp --auth oauth
 服务名称为 yuling，连接地址为 https://mcp.yuling999.com/mcp
 先确认支持 Streamable HTTP、OAuth 动态注册与 PKCE S256，再在 MCP 管理中添加远程服务，保存后发起授权。
 
-请保留现有配置。需要我手动设置或在与灵网页授权时，请告诉我怎么操作。请勿索取密码、验证码、令牌或回调链接。
+请复用已有连接。需要登录时，请从助手自动打开与灵授权页。如果无法代为操作，请告诉我在哪里点击连接。请勿索取密码、验证码、令牌或回调链接。
 授权后，请确认工具列表中有 get_almanac 和 calculate_bazi，再告诉我可以开始了。暂时不用读取我的档案。如果无法连接，请说明原因。
 
-我提供生辰时，请用 calculate_bazi 临时排盘，出生城市填 birth_place。地名有歧义时先用 resolve_birth_place 查询候选并让我确认。多人分别排盘，追问沿用各自的引用，不读取默认档案。遇到限流请告诉我恢复时间，不要自动重试。
+我提供生辰时，请用 calculate_bazi 临时排盘，出生城市填 birth_place。地名有歧义时先用 resolve_birth_place 查询候选并让我确认。多人分别排盘，追问沿用各自的引用，不读取默认档案。遇到限流请告诉我恢复时间，不要自动重试。 看到 Authentication complete 后提醒我返回助手。遇到 403 请保留连接，不要重复登录。
 ```
 
 ## 连接后试一试
