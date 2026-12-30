@@ -54,6 +54,25 @@ WorkBuddy、豆包工作、Kimi、ChatGPT 等助手可按发行版文末的平�
 
 选择所用助手，复制对应内容。若助手不能修改设置，请按指令手动连接。云端回调需要服务方提前登记。
 
+### Codex · GitHub 插件
+
+安装前检查是否已连接同一服务。若已连接，直接验证即可。 [平台说明](https://developers.openai.com/codex/mcp/)
+
+```text
+帮我安装与灵 Plugin，让我能在 Codex 里查看自己的八字和紫微命盘，查黄历、起奇门局。之后请你结合盘面分析我的运势。
+
+1. 添加与灵插件目录，执行
+codex plugin marketplace add https://github.com/jiulongyuanqing/yuling_marketplace.git --ref main
+
+2. 安装与灵插件，执行
+codex plugin add yuling@yuling
+
+3. 提醒我新建任务，在插件的 MCP 连接中打开与灵网页，完成账号授权。
+
+已有连接请勿重复添加。请勿索取密码、验证码、令牌或回调链接。
+授权后请确认工具列表中有 get_almanac，再告诉我可以开始了。暂时不用读取我的档案。
+```
+
 ### WorkBuddy · 自定义连接器
 
 需要当前版本支持自定义服务的 OAuth。只有密钥输入框时请停止，勿粘贴令牌。 [平台说明](https://www.workbuddy.cn/docs/workbuddy/From-Beginner-to-Expert-Guide/Function-Description/Connector)
@@ -116,22 +135,6 @@ WorkBuddy、豆包工作、Kimi、ChatGPT 等助手可按发行版文末的平�
 
 服务名称为 yuling，连接地址为 https://mcp.yuling999.com/mcp
 在网页端 Plugins → ＋ → Add custom MCP server 输入地址，认证选 OAuth，若可选则使用动态注册。核对风险提示后创建插件并扫描工具。
-
-请保留现有配置。需要我手动设置或在与灵网页授权时，请告诉我怎么操作。请勿索取密码、验证码、令牌或回调链接。
-授权后，请确认工具列表中有 get_almanac，再告诉我可以开始了。暂时不用读取我的档案。如果无法连接，请说明原因。
-```
-
-### Codex · Codex 插件
-
-安装前检查是否已连接同一服务。若已连接，直接验证即可。 [平台说明](https://developers.openai.com/codex/mcp/)
-
-```text
-帮我安装与灵 Plugin，让我能在 Codex 里查看自己的八字和紫微命盘，查黄历、起奇门局。之后请你结合盘面分析我的运势。
-
-依次执行以下两条命令。
-codex plugin marketplace add https://github.com/jiulongyuanqing/yuling_marketplace.git --ref main
-codex plugin add yuling@yuling
-新建任务，在插件的 MCP 连接中完成授权，不要重复添加独立的 yuling 服务。
 
 请保留现有配置。需要我手动设置或在与灵网页授权时，请告诉我怎么操作。请勿索取密码、验证码、令牌或回调链接。
 授权后，请确认工具列表中有 get_almanac，再告诉我可以开始了。暂时不用读取我的档案。如果无法连接，请说明原因。
