@@ -1,6 +1,6 @@
 # 与灵 Marketplace
 
-在支持远程 MCP 的助手中查八字、紫微、黄历和时家奇门。与灵返回 Markdown 排盘资料，由当前助手解读。
+用与灵查看自己的八字和紫微命盘，查黄历、起奇门局。与灵提供只读的 Markdown 排盘资料，你的 AI 助手结合盘面为你分析运势。
 
 | 插件 | 安装标识 | 远程 MCP |
 | --- | --- | --- |
@@ -17,7 +17,7 @@ codex plugin add yuling@yuling
 
 1. 在 Codex 的 MCP 连接管理中找到 `yuling`，打开与灵网页，核对回调地址后登录。
 2. 只勾选需要的档案。也可以留空，直接查黄历、起奇门局或临时排盘。
-3. 新建会话，试试“用与灵查今天上海的黄历”。需要读盘时可以说“列出我已授权的命盘，再读取第一份的四柱”。
+3. 新建会话。授权命盘后，可以问“请结合我的八字和紫微命盘，帮我分析今年的运势。”没选档案也可以问“帮我查查今天上海的黄历，有哪些宜忌？”
 
 插件直接连接远程服务，无需在电脑上运行与灵后端。每个人使用自己的账号授权。请勿在聊天中粘贴密码、令牌或授权回调链接。
 
@@ -59,11 +59,13 @@ WorkBuddy、豆包工作、Kimi、ChatGPT 等助手可按发行版文末的平�
 需要当前版本支持自定义服务的 OAuth。只有密钥输入框时请停止，勿粘贴令牌。 [平台说明](https://www.workbuddy.cn/docs/workbuddy/From-Beginner-to-Expert-Guide/Function-Description/Connector)
 
 ```text
-请帮我在 WorkBuddy 中连接与灵（yuling），用于查八字、紫微、黄历和时家奇门。
-远程 MCP 地址为 https://mcp.yuling999.com/mcp
+帮我在 WorkBuddy 里连接与灵 Remote MCP。我想查看自己的八字和紫微命盘，查黄历、起奇门局。之后请你结合盘面分析我的运势。
+
+服务名称为 yuling，连接地址为 https://mcp.yuling999.com/mcp
 打开「专家·技能·连接器」中的「连接器」，选择「自定义连接器」，添加远程 MCP 服务，传输选 streamableHttp。保存后点击连接。
-如需我操作设置或在与灵网页授权，请告诉我具体步骤。请保留现有配置，不要索取密码、令牌或回调链接。
-授权后检查是否能列出 get_almanac，成功后再告诉我已就绪。若没有安装权限或不支持 OAuth，请说明原因。
+
+请保留现有配置。需要我手动设置或在与灵网页授权时，请告诉我怎么操作。请勿索取密码、验证码、令牌或回调链接。
+授权后，请确认工具列表中有 get_almanac，再告诉我可以开始了。暂时不用读取我的档案。如果无法连接，请说明原因。
 ```
 
 ```json
@@ -82,11 +84,13 @@ WorkBuddy、豆包工作、Kimi、ChatGPT 等助手可按发行版文末的平�
 需开放自定义连接器和 OAuth 的工作版。普通豆包的插件商店需另行发布，无法通过聊天直接安装。 [平台说明](https://open.doubao.com/document/plugin-docs-center/02-mcp/01-mcp-server/configuration-and-examples)
 
 ```text
-请帮我在 豆包工作 中连接与灵（yuling），用于查八字、紫微、黄历和时家奇门。
-远程 MCP 地址为 https://mcp.yuling999.com/mcp
+帮我在 豆包工作 里连接与灵 Remote MCP。我想查看自己的八字和紫微命盘，查黄历、起奇门局。之后请你结合盘面分析我的运势。
+
+服务名称为 yuling，连接地址为 https://mcp.yuling999.com/mcp
 进入「插件·技能」→「添加」→「新建自定义连接器」，填写远程 MCP 地址。若支持 OAuth，选择浏览器授权并连接。
-如需我操作设置或在与灵网页授权，请告诉我具体步骤。请保留现有配置，不要索取密码、令牌或回调链接。
-授权后检查是否能列出 get_almanac，成功后再告诉我已就绪。若没有安装权限或不支持 OAuth，请说明原因。
+
+请保留现有配置。需要我手动设置或在与灵网页授权时，请告诉我怎么操作。请勿索取密码、验证码、令牌或回调链接。
+授权后，请确认工具列表中有 get_almanac，再告诉我可以开始了。暂时不用读取我的档案。如果无法连接，请说明原因。
 ```
 
 ### Kimi · 自定义插件
@@ -94,11 +98,13 @@ WorkBuddy、豆包工作、Kimi、ChatGPT 等助手可按发行版文末的平�
 入口依账号和版本开放。若未提供 OAuth，可在 Kimi Code 查看另一种接入方式。 [平台说明](https://www.kimi.com/resources/mcp-client)
 
 ```text
-请帮我在 Kimi 中连接与灵（yuling），用于查八字、紫微、黄历和时家奇门。
-远程 MCP 地址为 https://mcp.yuling999.com/mcp
+帮我在 Kimi 里连接与灵 Remote MCP。我想查看自己的八字和紫微命盘，查黄历、起奇门局。之后请你结合盘面分析我的运势。
+
+服务名称为 yuling，连接地址为 https://mcp.yuling999.com/mcp
 在 Kimi Web 或 Kimi Work 的插件页创建自定义插件，选择从现有 MCP 服务连接，填写地址，选择 OAuth 并启用。
-如需我操作设置或在与灵网页授权，请告诉我具体步骤。请保留现有配置，不要索取密码、令牌或回调链接。
-授权后检查是否能列出 get_almanac，成功后再告诉我已就绪。若没有安装权限或不支持 OAuth，请说明原因。
+
+请保留现有配置。需要我手动设置或在与灵网页授权时，请告诉我怎么操作。请勿索取密码、验证码、令牌或回调链接。
+授权后，请确认工具列表中有 get_almanac，再告诉我可以开始了。暂时不用读取我的档案。如果无法连接，请说明原因。
 ```
 
 ### ChatGPT · 自定义 MCP
@@ -106,11 +112,13 @@ WorkBuddy、豆包工作、Kimi、ChatGPT 等助手可按发行版文末的平�
 需要账号及工作区允许添加自定义 MCP。旧版入口在设置的 Apps 中。风险提示和网页授权需本人确认。 [平台说明](https://help.openai.com/en/articles/12584461-connecting-custom-mcp-servers-in-chatgpt)
 
 ```text
-请帮我在 ChatGPT 中连接与灵（yuling），用于查八字、紫微、黄历和时家奇门。
-远程 MCP 地址为 https://mcp.yuling999.com/mcp
+帮我在 ChatGPT 里连接与灵 Remote MCP。我想查看自己的八字和紫微命盘，查黄历、起奇门局。之后请你结合盘面分析我的运势。
+
+服务名称为 yuling，连接地址为 https://mcp.yuling999.com/mcp
 在网页端 Plugins → ＋ → Add custom MCP server 输入地址，认证选 OAuth，若可选则使用动态注册。核对风险提示后创建插件并扫描工具。
-如需我操作设置或在与灵网页授权，请告诉我具体步骤。请保留现有配置，不要索取密码、令牌或回调链接。
-授权后检查是否能列出 get_almanac，成功后再告诉我已就绪。若没有安装权限或不支持 OAuth，请说明原因。
+
+请保留现有配置。需要我手动设置或在与灵网页授权时，请告诉我怎么操作。请勿索取密码、验证码、令牌或回调链接。
+授权后，请确认工具列表中有 get_almanac，再告诉我可以开始了。暂时不用读取我的档案。如果无法连接，请说明原因。
 ```
 
 ### Codex · Codex 插件
@@ -118,13 +126,15 @@ WorkBuddy、豆包工作、Kimi、ChatGPT 等助手可按发行版文末的平�
 安装前检查是否已连接同一服务。若已连接，直接验证即可。 [平台说明](https://developers.openai.com/codex/mcp/)
 
 ```text
-请帮我在 Codex 中连接与灵（yuling），用于查八字、紫微、黄历和时家奇门。
+帮我安装与灵 Plugin，让我能在 Codex 里查看自己的八字和紫微命盘，查黄历、起奇门局。之后请你结合盘面分析我的运势。
+
 依次执行以下两条命令。
 codex plugin marketplace add https://github.com/jiulongyuanqing/yuling_marketplace.git --ref main
 codex plugin add yuling@yuling
 新建任务，在插件的 MCP 连接中完成授权，不要重复添加独立的 yuling 服务。
-如需我操作设置或在与灵网页授权，请告诉我具体步骤。请保留现有配置，不要索取密码、令牌或回调链接。
-授权后检查是否能列出 get_almanac，成功后再告诉我已就绪。若没有安装权限或不支持 OAuth，请说明原因。
+
+请保留现有配置。需要我手动设置或在与灵网页授权时，请告诉我怎么操作。请勿索取密码、验证码、令牌或回调链接。
+授权后，请确认工具列表中有 get_almanac，再告诉我可以开始了。暂时不用读取我的档案。如果无法连接，请说明原因。
 ```
 
 ### Claude Code · 远程 MCP
@@ -132,12 +142,14 @@ codex plugin add yuling@yuling
 以上设置对当前用户生效。若只想在当前项目使用，请将 user 改为 local。 [平台说明](https://code.claude.com/docs/en/mcp)
 
 ```text
-请帮我在 Claude Code 中连接与灵（yuling），用于查八字、紫微、黄历和时家奇门。
+帮我在 Claude Code 里连接与灵 Remote MCP。我想查看自己的八字和紫微命盘，查黄历、起奇门局。之后请你结合盘面分析我的运势。
+
 在终端执行下列命令。
 claude mcp add --transport http --scope user yuling https://mcp.yuling999.com/mcp
 回到 Claude Code 输入 /mcp，选择 yuling 并授权。
-如需我操作设置或在与灵网页授权，请告诉我具体步骤。请保留现有配置，不要索取密码、令牌或回调链接。
-授权后检查是否能列出 get_almanac，成功后再告诉我已就绪。若没有安装权限或不支持 OAuth，请说明原因。
+
+请保留现有配置。需要我手动设置或在与灵网页授权时，请告诉我怎么操作。请勿索取密码、验证码、令牌或回调链接。
+授权后，请确认工具列表中有 get_almanac，再告诉我可以开始了。暂时不用读取我的档案。如果无法连接，请说明原因。
 ```
 
 ### Kimi Code · 远程 MCP
@@ -145,11 +157,13 @@ claude mcp add --transport http --scope user yuling https://mcp.yuling999.com/mc
 适用于提供 /mcp-config 的版本。手动配置时请合并到已有 mcpServers。 [平台说明](https://moonshotai.github.io/kimi-code/en/customization/mcp.html)
 
 ```text
-请帮我在 Kimi Code 中连接与灵（yuling），用于查八字、紫微、黄历和时家奇门。
-远程 MCP 地址为 https://mcp.yuling999.com/mcp
+帮我在 Kimi Code 里连接与灵 Remote MCP。我想查看自己的八字和紫微命盘，查黄历、起奇门局。之后请你结合盘面分析我的运势。
+
+服务名称为 yuling，连接地址为 https://mcp.yuling999.com/mcp
 在 Kimi Code 中输入 /mcp-config，添加远程 HTTP 服务。再输入 /mcp-config login yuling，完成后输入 /mcp 查看连接。
-如需我操作设置或在与灵网页授权，请告诉我具体步骤。请保留现有配置，不要索取密码、令牌或回调链接。
-授权后检查是否能列出 get_almanac，成功后再告诉我已就绪。若没有安装权限或不支持 OAuth，请说明原因。
+
+请保留现有配置。需要我手动设置或在与灵网页授权时，请告诉我怎么操作。请勿索取密码、验证码、令牌或回调链接。
+授权后，请确认工具列表中有 get_almanac，再告诉我可以开始了。暂时不用读取我的档案。如果无法连接，请说明原因。
 ```
 
 ```json
@@ -167,11 +181,13 @@ claude mcp add --transport http --scope user yuling https://mcp.yuling999.com/mc
 安装后可能需要手动发起连接。请保留文件中的其他服务。 [平台说明](https://www.codebuddy.cn/docs/ide/User-guide/MCP)
 
 ```text
-请帮我在 CodeBuddy 中连接与灵（yuling），用于查八字、紫微、黄历和时家奇门。
-远程 MCP 地址为 https://mcp.yuling999.com/mcp
+帮我在 CodeBuddy 里连接与灵 Remote MCP。我想查看自己的八字和紫微命盘，查黄历、起奇门局。之后请你结合盘面分析我的运势。
+
+服务名称为 yuling，连接地址为 https://mcp.yuling999.com/mcp
 在 CodeBuddy IDE 的 MCP 设置中添加 HTTP 服务，或将配置合并到 ~/.codebuddy/mcp.json 的 mcpServers。出现「需要认证」后点击「连接」。
-如需我操作设置或在与灵网页授权，请告诉我具体步骤。请保留现有配置，不要索取密码、令牌或回调链接。
-授权后检查是否能列出 get_almanac，成功后再告诉我已就绪。若没有安装权限或不支持 OAuth，请说明原因。
+
+请保留现有配置。需要我手动设置或在与灵网页授权时，请告诉我怎么操作。请勿索取密码、验证码、令牌或回调链接。
+授权后，请确认工具列表中有 get_almanac，再告诉我可以开始了。暂时不用读取我的档案。如果无法连接，请说明原因。
 ```
 
 ```json
@@ -189,11 +205,13 @@ claude mcp add --transport http --scope user yuling https://mcp.yuling999.com/mc
 需支持 HTTP 和浏览器 OAuth 的版本。若出现旧版专有回调，请先升级客户端。 [平台说明](https://cursor.com/docs/context/mcp)
 
 ```text
-请帮我在 Cursor 中连接与灵（yuling），用于查八字、紫微、黄历和时家奇门。
-远程 MCP 地址为 https://mcp.yuling999.com/mcp
+帮我在 Cursor 里连接与灵 Remote MCP。我想查看自己的八字和紫微命盘，查黄历、起奇门局。之后请你结合盘面分析我的运势。
+
+服务名称为 yuling，连接地址为 https://mcp.yuling999.com/mcp
 在 Cursor 的 Tools & MCP 设置中添加远程服务，或将配置合并到 ~/.cursor/mcp.json。启用 yuling，点击 Connect。
-如需我操作设置或在与灵网页授权，请告诉我具体步骤。请保留现有配置，不要索取密码、令牌或回调链接。
-授权后检查是否能列出 get_almanac，成功后再告诉我已就绪。若没有安装权限或不支持 OAuth，请说明原因。
+
+请保留现有配置。需要我手动设置或在与灵网页授权时，请告诉我怎么操作。请勿索取密码、验证码、令牌或回调链接。
+授权后，请确认工具列表中有 get_almanac，再告诉我可以开始了。暂时不用读取我的档案。如果无法连接，请说明原因。
 ```
 
 ```json
@@ -211,11 +229,13 @@ claude mcp add --transport http --scope user yuling https://mcp.yuling999.com/mc
 本地默认使用 7777 端口。远程开发机需另行配置可达的回调地址。 [平台说明](https://qwenlm.github.io/qwen-code-docs/en/users/features/mcp/)
 
 ```text
-请帮我在 Qwen Code 中连接与灵（yuling），用于查八字、紫微、黄历和时家奇门。
-远程 MCP 地址为 https://mcp.yuling999.com/mcp
+帮我在 Qwen Code 里连接与灵 Remote MCP。我想查看自己的八字和紫微命盘，查黄历、起奇门局。之后请你结合盘面分析我的运势。
+
+服务名称为 yuling，连接地址为 https://mcp.yuling999.com/mcp
 在 Qwen Code 的 settings.json 中将 yuling 合并到 mcpServers，使用 httpUrl 设置地址，并启用 oauth.enabled。重新加载会话，按 /mcp 提示授权。
-如需我操作设置或在与灵网页授权，请告诉我具体步骤。请保留现有配置，不要索取密码、令牌或回调链接。
-授权后检查是否能列出 get_almanac，成功后再告诉我已就绪。若没有安装权限或不支持 OAuth，请说明原因。
+
+请保留现有配置。需要我手动设置或在与灵网页授权时，请告诉我怎么操作。请勿索取密码、验证码、令牌或回调链接。
+授权后，请确认工具列表中有 get_almanac，再告诉我可以开始了。暂时不用读取我的档案。如果无法连接，请说明原因。
 ```
 
 ```json
@@ -236,11 +256,13 @@ claude mcp add --transport http --scope user yuling https://mcp.yuling999.com/mc
 需要管理员权限。网关部署在远端时应先由管理员登记公网回调地址。 [平台说明](https://docs.openclaw.ai/tools/mcp)
 
 ```text
-请帮我在 OpenClaw 中连接与灵（yuling），用于查八字、紫微、黄历和时家奇门。
-远程 MCP 地址为 https://mcp.yuling999.com/mcp
+帮我在 OpenClaw 里连接与灵 Remote MCP。我想查看自己的八字和紫微命盘，查黄历、起奇门局。之后请你结合盘面分析我的运势。
+
+服务名称为 yuling，连接地址为 https://mcp.yuling999.com/mcp
 在 Control UI 的 Settings → MCP 添加 Streamable HTTP 服务，认证设置为 oauth，选择 Sign in。完成后运行 openclaw mcp doctor yuling --probe。
-如需我操作设置或在与灵网页授权，请告诉我具体步骤。请保留现有配置，不要索取密码、令牌或回调链接。
-授权后检查是否能列出 get_almanac，成功后再告诉我已就绪。若没有安装权限或不支持 OAuth，请说明原因。
+
+请保留现有配置。需要我手动设置或在与灵网页授权时，请告诉我怎么操作。请勿索取密码、验证码、令牌或回调链接。
+授权后，请确认工具列表中有 get_almanac，再告诉我可以开始了。暂时不用读取我的档案。如果无法连接，请说明原因。
 ```
 
 ### Hermes · 远程 MCP
@@ -248,12 +270,14 @@ claude mcp add --transport http --scope user yuling https://mcp.yuling999.com/mc
 如已配置连接，可使用 hermes mcp login yuling 重新授权。 [平台说明](https://github.com/NousResearch/hermes-agent/blob/main/apps/docs/content/en/reference/cli-commands.md)
 
 ```text
-请帮我在 Hermes 中连接与灵（yuling），用于查八字、紫微、黄历和时家奇门。
+帮我在 Hermes 里连接与灵 Remote MCP。我想查看自己的八字和紫微命盘，查黄历、起奇门局。之后请你结合盘面分析我的运势。
+
 执行以下命令并完成网页授权。
 hermes mcp add yuling --url https://mcp.yuling999.com/mcp --auth oauth
 再运行 hermes mcp test yuling 检查工具。
-如需我操作设置或在与灵网页授权，请告诉我具体步骤。请保留现有配置，不要索取密码、令牌或回调链接。
-授权后检查是否能列出 get_almanac，成功后再告诉我已就绪。若没有安装权限或不支持 OAuth，请说明原因。
+
+请保留现有配置。需要我手动设置或在与灵网页授权时，请告诉我怎么操作。请勿索取密码、验证码、令牌或回调链接。
+授权后，请确认工具列表中有 get_almanac，再告诉我可以开始了。暂时不用读取我的档案。如果无法连接，请说明原因。
 ```
 
 ### TRAE Work · 尝试接入
@@ -261,11 +285,13 @@ hermes mcp add yuling --url https://mcp.yuling999.com/mcp --auth oauth
 自定义服务的 OAuth 能力待平台验证。只有静态请求头或 SSE 入口时请停止。 [平台说明](https://docs.trae.cn/work_mcp-overview)
 
 ```text
-请帮我在 TRAE Work 中连接与灵（yuling），用于查八字、紫微、黄历和时家奇门。
-远程 MCP 地址为 https://mcp.yuling999.com/mcp
+帮我在 TRAE Work 里连接与灵 Remote MCP。我想查看自己的八字和紫微命盘，查黄历、起奇门局。之后请你结合盘面分析我的运势。
+
+服务名称为 yuling，连接地址为 https://mcp.yuling999.com/mcp
 在 MCP 管理页检查是否能添加远程 HTTP 服务。仅当支持 OAuth 和 PKCE 时，填写地址、保存并授权。
-如需我操作设置或在与灵网页授权，请告诉我具体步骤。请保留现有配置，不要索取密码、令牌或回调链接。
-授权后检查是否能列出 get_almanac，成功后再告诉我已就绪。若没有安装权限或不支持 OAuth，请说明原因。
+
+请保留现有配置。需要我手动设置或在与灵网页授权时，请告诉我怎么操作。请勿索取密码、验证码、令牌或回调链接。
+授权后，请确认工具列表中有 get_almanac，再告诉我可以开始了。暂时不用读取我的档案。如果无法连接，请说明原因。
 ```
 
 ### Qoder · 待平台发布
@@ -273,11 +299,13 @@ hermes mcp add yuling --url https://mcp.yuling999.com/mcp --auth oauth
 独立连接器需服务方先配置回调、完成联调并发布。当前未确认上架。 [平台说明](https://docs.qoder.com/developers/connectors/oauth)
 
 ```text
-请帮我在 Qoder 中连接与灵（yuling），用于查八字、紫微、黄历和时家奇门。
-远程 MCP 地址为 https://mcp.yuling999.com/mcp
+帮我在 Qoder 里连接与灵 Remote MCP。我想查看自己的八字和紫微命盘，查黄历、起奇门局。之后请你结合盘面分析我的运势。
+
+服务名称为 yuling，连接地址为 https://mcp.yuling999.com/mcp
 检查连接器列表中是否已有与灵。若已发布，选择连接并通过 OAuth 授权。若未发布且无自定义 OAuth 入口，请告知我暂不可用。
-如需我操作设置或在与灵网页授权，请告诉我具体步骤。请保留现有配置，不要索取密码、令牌或回调链接。
-授权后检查是否能列出 get_almanac，成功后再告诉我已就绪。若没有安装权限或不支持 OAuth，请说明原因。
+
+请保留现有配置。需要我手动设置或在与灵网页授权时，请告诉我怎么操作。请勿索取密码、验证码、令牌或回调链接。
+授权后，请确认工具列表中有 get_almanac，再告诉我可以开始了。暂时不用读取我的档案。如果无法连接，请说明原因。
 ```
 
 ### 其他助手 · 尝试接入
@@ -285,11 +313,17 @@ hermes mcp add yuling --url https://mcp.yuling999.com/mcp --auth oauth
 仅支持本地 stdio、旧 SSE 或固定密钥的工具暂时无法接入。请勿向聊天发送凭据。 [平台说明](https://modelcontextprotocol.io/specification/2025-11-25/basic/authorization)
 
 ```text
-请帮我在 其他助手 中连接与灵（yuling），用于查八字、紫微、黄历和时家奇门。
-远程 MCP 地址为 https://mcp.yuling999.com/mcp
+帮我连接与灵 Remote MCP。我想在这里查看自己的八字和紫微命盘，查黄历、起奇门局。之后请你结合盘面分析我的运势。
+
+服务名称为 yuling，连接地址为 https://mcp.yuling999.com/mcp
 先确认支持 Streamable HTTP、OAuth 动态注册与 PKCE S256，再在 MCP 管理中添加远程服务，保存后发起授权。
-如需我操作设置或在与灵网页授权，请告诉我具体步骤。请保留现有配置，不要索取密码、令牌或回调链接。
-授权后检查是否能列出 get_almanac，成功后再告诉我已就绪。若没有安装权限或不支持 OAuth，请说明原因。
+
+请保留现有配置。需要我手动设置或在与灵网页授权时，请告诉我怎么操作。请勿索取密码、验证码、令牌或回调链接。
+授权后，请确认工具列表中有 get_almanac，再告诉我可以开始了。暂时不用读取我的档案。如果无法连接，请说明原因。
 ```
 
-无需选择档案，授权后可试用“请用与灵查询今天上海的黄历，并列出宜忌。”
+## 连接后试一试
+
+已授权命盘时，可以问“请用与灵查看我已授权的八字和紫微命盘，结合大运和流年，帮我分析今年的事业运势。”
+
+未选择档案时，也可以问“帮我查查今天上海的黄历，有哪些宜忌？”
