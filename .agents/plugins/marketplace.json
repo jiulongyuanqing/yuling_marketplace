@@ -1,0 +1,12 @@
+{
+  "name": "yuling",
+  "interface": { "displayName": "与灵" },
+  "plugins": [
+    {
+      "name": "yuling",
+      "source": { "source": "local", "path": "./plugins/yuling" },
+      "policy": { "installation": "AVAILABLE", "authentication": "ON_INSTALL" },
+      "category": "Productivity"
+    }
+  ]
+}

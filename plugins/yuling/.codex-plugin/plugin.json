@@ -1,0 +1,29 @@
+{
+  "name": "yuling",
+  "version": "1.0.0",
+  "description": "用与灵查命盘、黄历和时家奇门，由当前助手解读。",
+  "author": {
+    "name": "与灵"
+  },
+  "skills": "./skills/",
+  "mcpServers": "./.mcp.json",
+  "interface": {
+    "displayName": "与灵",
+    "shortDescription": "八字、紫微、黄历与时家奇门",
+    "longDescription": "选择你在与灵授权的命盘，查看八字四柱、大运、流年和紫微宫位。也可以临时排盘，按当地时间查询黄历或起时家奇门局。与灵提供只读排盘资料，由当前助手结合你的问题解读。",
+    "developerName": "与灵",
+    "category": "Productivity",
+    "capabilities": [
+      "Read"
+    ],
+    "brandColor": "#2E61E3",
+    "logo": "./assets/yuling.png",
+    "composerIcon": "./assets/yuling.png",
+    "defaultPrompt": [
+      "用与灵查今天上海的黄历和节气",
+      "列出我授权给与灵插件的命盘",
+      "用与灵按北京时间起一个当前的时家奇门局，列出九宫"
+    ]
+  },
+  "repository": "https://github.com/jiulongyuanqing/yuling_marketplace"
+}

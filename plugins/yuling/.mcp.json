@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "yuling": {
+      "type": "http",
+      "url": "https://mcp.yuling999.com/mcp"
+    }
+  }
+}
